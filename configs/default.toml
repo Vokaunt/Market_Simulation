@@ -1,0 +1,33 @@
+[simulation]
+start_time = "2025-01-01T09:30:00"
+hours = 1
+step_minutes = 1
+seed = 42
+# one-asset capped supply distributed across holders
+total_supply = 1000.0
+holders_count = 100
+holders_cash = 1000000.0
+holders_seed = 4242
+
+[[feeds]]
+name = "macro_feed"
+class = "marketsim.data.feeds.synthetic_economy.SyntheticEconomy"
+params = { seed = 42, interval_min = 5, mean_rev = 0.15, vol = 0.6 }
+
+[[venues]]
+name = "X"
+class = "marketsim.venues.exchange_x.ExchangeX"
+params = { start_price = 100.0, fee_bps = 1.0, impact_per_unit = 0.01 }
+
+[[actors]]
+name = "retail_01"
+class = "marketsim.actors.retail_actor.RetailActor"
+venue = "X"
+channels = ["macro"]
+[actors.strategy]
+class = "marketsim.strategies.threshold.Threshold"
+buy_z = 0.8
+sell_z = -0.8
+qty = 1.0
+skip_prob = 0.3
+seed = 1001

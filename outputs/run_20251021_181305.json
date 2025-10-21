@@ -1,0 +1,68 @@
+{
+  "csv": "C:\\Users\\vokaunt\\PycharmProjects\\Market_Simulation\\outputs\\run_20251021_181305.csv",
+  "label": null,
+  "created": "2025-10-21T18:13:05.835032",
+  "config_path": "C:\\Users\\vokaunt\\PycharmProjects\\Market_Simulation\\outputs\\_tmp_20251021_181305.toml",
+  "simulation": {
+    "start_time": "2025-01-01T09:30:00",
+    "end_time": "2025-01-01T10:30:00",
+    "step_seconds": 60,
+    "seed": 42,
+    "total_supply": 1000.0,
+    "holders_count": 100,
+    "holders_cash": 1000000.0,
+    "holders_seed": 4242
+  },
+  "components": {
+    "feeds": [
+      {
+        "name": "macro_feed",
+        "class": "marketsim.data.feeds.synthetic_economy.SyntheticEconomy",
+        "params": {
+          "seed": 42,
+          "interval_min": 5,
+          "mean_rev": 0.15,
+          "vol": 0.6
+        }
+      }
+    ],
+    "venues": [
+      {
+        "name": "X",
+        "class": "marketsim.venues.exchange_x.ExchangeX",
+        "params": {
+          "start_price": 100,
+          "fee_bps": 1,
+          "impact_per_unit": 0.01
+        }
+      }
+    ],
+    "actors": [
+      {
+        "name": "retail_01",
+        "class": "marketsim.actors.retail_actor.RetailActor",
+        "venue": "X",
+        "channels": [
+          "macro"
+        ],
+        "params": {
+          "class": "marketsim.strategies.threshold.Threshold",
+          "buy_z": 0.8,
+          "sell_z": -0.8,
+          "qty": 1,
+          "skip_prob": 0.3,
+          "seed": 1001
+        },
+        "strategy": {
+          "class": "marketsim.strategies.threshold.Threshold",
+          "buy_z": 0.8,
+          "sell_z": -0.8,
+          "qty": 1,
+          "skip_prob": 0.3,
+          "seed": 1001
+        }
+      }
+    ]
+  },
+  "parent": null
+}
